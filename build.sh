@@ -14,6 +14,9 @@ rm -rf "$out"
 mkdir -p "$out"
 if [ -d images ]; then cp -R images "$out/images"; fi
 
+# Custom domain for GitHub Pages (served from the deploy artifact every build).
+echo "journal.kriskozlowskimoore.com" > "$out/CNAME"
+
 # --- page head (all CSS inline, one <style> tag, no external requests) ---
 cat > "$html" <<'HEAD'
 <!doctype html>
