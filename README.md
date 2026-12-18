@@ -32,6 +32,7 @@ Kept intentionally small:
 - `[link text](https://…)`
 - `![caption](images/photo.jpg)`
 - `> a blockquote`
+- An indented line (e.g. `   i. a sub-note`) is shown slightly indented, for sub-notes
 
 ## Preview locally before pushing
 

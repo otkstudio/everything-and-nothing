@@ -37,6 +37,7 @@ header h1 { margin: 0; font-size: 1rem; font-weight: normal; font-style: italic;
 article { margin: 0 0 4rem; }
 article time { display: block; font-style: italic; margin-bottom: 1.5rem; }
 article p { margin: 0 0 1rem; }
+article p.sub { margin-left: 1.5rem; }
 article img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; }
 blockquote { margin: 1rem 0; padding-left: 1rem;
              border-left: 2px solid #ddd; font-style: italic; }

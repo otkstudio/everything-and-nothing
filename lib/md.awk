@@ -76,8 +76,9 @@ function inline(s) {
 function flush() {
     if (buf == "") { mode = ""; return }
     if (mode == "q") print "<blockquote>" inline(buf) "</blockquote>"
+    else if (sub_)   print "<p class=\"sub\">" inline(buf) "</p>"
     else             print "<p>" inline(buf) "</p>"
-    buf = ""; mode = ""
+    buf = ""; mode = ""; sub_ = 0
 }
 
 # blank line -> end current block
@@ -92,11 +93,14 @@ function flush() {
     next
 }
 
-# paragraph line
+# paragraph line (an indented first line makes a sub-note, e.g. "   i. ...")
 {
     if (mode == "q") flush()
     mode = "p"
-    buf = (buf == "" ? $0 : buf " " $0)
+    line = $0
+    if (buf == "" && line ~ /^[ \t]+/) sub_ = 1
+    sub(/^[ \t]+/, "", line)
+    buf = (buf == "" ? line : buf " " line)
 }
 
 END { flush() }
